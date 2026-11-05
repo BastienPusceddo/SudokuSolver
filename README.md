@@ -1,1 +1,41 @@
 # SudokuSolver
+
+## 1.	Problème définition :
+
+    On veut créer un programme permettant de résoudre une grille de Sudoku classique. 
+
+## 2.	Formalisation 
+
+    Le Sudoku est composé d’une grille de taille 9\*9 avec des sous sections de taille 3\*3. 
+
+    Le Joueur doit remplir la grille avec des chiffres de 1 à 9. 
+
+    Il ne doit pas y avoir de doublons (deux même chiffre) dans les colonnes, les lignes et les sous-sections.
+
+    Il doit y avoir un certain nombre de chiffres déjà présent sur la grille de sudoku au début du puzzle. Plus il y en a mois la grille est difficile.
+
+    exemple de grille : 
+
+    ![alt text](assets/image.png) 
+
+
+## Rapports :  
+
+### Séance 1 : 
+    Choix du problème : résolution de sudoku
+
+    Avancement du programme : 
+
+        -	Création du git
+        -	Création du projet de base en python 
+        -   Création du squelette des classes du projet (board, display, test, solver, main)
+        -	Création de la classe SudokuBoard qui gère la grille de sudoku : 
+            o	Stockage de la grille 
+            o	Modification de la grille 
+            o	Check si la grille est gagné
+        -	Création de la classe SudokuDisplay qui gère l’affichage de la grille de sudoku : 
+            o	Display avec tkinter 
+            o	Une grille avec les chiffres de bases impossible à modifier et les emplacements vide modifiables
+            o	Un bouton pour vérifier si la grille est résolue
+            o	Un bouton pour activer la résolution automatique (ne fait rien pour l’instant)
+
