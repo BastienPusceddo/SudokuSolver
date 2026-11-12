@@ -39,3 +39,16 @@
             o	Un bouton pour vérifier si la grille est résolue
             o	Un bouton pour activer la résolution automatique (ne fait rien pour l’instant)
 
+
+### Séance 2 : 
+
+
+    Avancement du programme : 
+
+        -	création de la classe SudokuSolver : 
+            o le solver en backtrack de la grille de sudoku 
+            o le link avec le board et le display 
+        - quelques améliorations graphiques pour le display et ajout d'un check pour la visualisation du solve (qui n'est pas encore implémenté)
+
+
+

@@ -3,12 +3,16 @@ class SudokuBoard :
     
     def __init__(self, board):
         self.board = board
-        assert len(board)%3 == 0, "Board size must be a multiple of 3"
+        assert len(board)== 9 , "Board must be 9x9"
+        for i in range(9):
+            assert len(board[i])== 9 , "Board must be 9x9"
         self.size = len(board)
-        self.subgrid_size = int(self.size ** 0.5)
+        self.subgrid_size = 3
     
     
-    
+    def __getitem__(self, row):
+        return self.board[row]
+         
     def generate_board(self, size, difficulty):
         assert difficulty > 0, "Difficulty must be a positive number"
         self.board = [[0 for _ in range(size)] for _ in range(size)]
@@ -63,6 +67,8 @@ class SudokuBoard :
                     return False
         return True 
     
+ 
+    
     def is_board_complete(self):
         for row in self.board:
             if 0 in row:
@@ -70,13 +76,50 @@ class SudokuBoard :
         return True
     
     def is_board_solved(self):
-        return self.is_board_complete() and self.is_board_valid()
+        if not self.is_board_complete():
+            return False
+        return self.is_board_valid()
     
     def enter_value(self, row, col, value):
         assert 0 <= row < self.size and 0 <= col < self.size, "Row or column index out of bounds"
         assert 0 <= value <= self.size, "Value must be between 0 and board size"
         self.board[row][col] = value
+    
+    def get_row_values(self, row):
+        assert 0 <= row < self.size, "Row index out of bounds"
+        seeen = set()
+        for i in self.board[row]:
+            if i != 0:
+                seeen.add(i)
+        return seeen
+    
+    def get_column_values(self, col):
+        assert 0 <= col < self.size, "Column index out of bounds"
+        seen = set()
+        for i in range(self.size):
+            if self.board[i][col] != 0:
+                seen.add(self.board[i][col])
+        return seen
+    
+    def get_subgrid_values(self, row, col):
+        assert 0 <= row < self.size and 0 <= col < self.size, "Row or column index out of bounds"
+        seen = set()
+        start_row = (row // self.subgrid_size) * self.subgrid_size
+        start_col = (col // self.subgrid_size) * self.subgrid_size
+        for r in range(start_row, start_row + self.subgrid_size):
+            for c in range(start_col, start_col + self.subgrid_size):
+                if self.board[r][c] != 0:
+                    seen.add(self.board[r][c])
+        return seen
+    
+    def get_possible_values(self, row, col):
+        assert 0 <= row < self.size and 0 <= col < self.size, "Row or column index out of bounds"
+        row_values = self.get_row_values(row)
+        col_values = self.get_column_values(col)
+        subgrid_values = self.get_subgrid_values(row, col)
+        all_values = set(range(1, self.size + 1))
+        possible_values = all_values - row_values - col_values - subgrid_values
+        return possible_values
+    
         
-    def solve(self):
-        #TODO
-        pass 
+        
