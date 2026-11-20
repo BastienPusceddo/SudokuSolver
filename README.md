@@ -1,5 +1,8 @@
 # SudokuSolver
+by: bastien pusceddo
 
+
+pas de binôme
 ## 1.	Problème définition :
 
     On veut créer un programme permettant de résoudre une grille de Sudoku classique. 
