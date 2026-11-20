@@ -120,11 +120,14 @@ class SudokuBoard :
         all_values = set(range(1, self.size + 1))
         possible_values = all_values - row_values - col_values - subgrid_values
         return possible_values
-    
+   
+        
+        
     def print_board(self): 
         
         for i in range(self.size): 
             print(self.board[i]) 
+            
             
     def print_import_board(self, board): 
             if board == None : 

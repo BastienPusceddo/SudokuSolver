@@ -128,7 +128,7 @@ class SudokuTest :
                 },
             ]
     def run_tests(self):
-            print(f"{'Nom du Test':<45} | {'Resultat':<10} | {'Temps (s)':<10} | {'Memoire (Ko)':<12}")
+            print(f"{'Nom du Test':<45} | {'Resultat':<10} | {'Temps (s)':<10} | {'Memoire (Ko)':<12} | {'Nombre d\'états':<12}")
             print("-" * 85)
             solver = SudokuSolver.SudokuSolver()
             
@@ -140,7 +140,7 @@ class SudokuTest :
                 tracemalloc.start()
                 start_time = time.perf_counter()
                 
-                result = solver.solve(sudoku) 
+                result = solver.solve(sudoku, True) 
                 end_time = time.perf_counter()
                 current_mem, peak_mem = tracemalloc.get_traced_memory()
                 tracemalloc.stop()
@@ -149,7 +149,7 @@ class SudokuTest :
                 peak_mem_kb = peak_mem / 1024
                 status = "PASS" if result == test["expected"] else "FAIL"
                 
-                print(f"{test['name']:<45} | {status:<10} | {duration:<10.5f} | {peak_mem_kb:<12.2f}")
+                print(f"{test['name']:<45} | {status:<10} | {duration:<10.5f} | {peak_mem_kb:<12.2f} | {solver.extract_number_of_states()}")
                 print("solver ending board : ")
                 sudoku.print_board()
                 print("test solution : ")

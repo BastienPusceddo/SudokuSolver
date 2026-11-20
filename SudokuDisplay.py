@@ -98,11 +98,11 @@ class SudokuDisplay:
         self.enter_all_values()
         if self.sudoku.is_board_solved():
             self.message_label.config(
-                            text="The Sudoku puzzle has been solved.", fg="green"
+                            text="The Sudoku puzzle has been solved, congratulation !", fg="green"
                         )
         else:
             self.message_label.config(
-                text="The Sudoku puzzle cannot be solved.", fg="red"
+                text="The Sudoku puzzle is not solved.", fg="red"
             )
             
     def solve_board(self):

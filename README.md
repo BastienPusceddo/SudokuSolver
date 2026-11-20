@@ -15,6 +15,7 @@ pas de binôme
 
     Il ne doit pas y avoir de doublons (deux même chiffre) dans les colonnes, les lignes et les sous-sections.
 
+
     Il doit y avoir un certain nombre de chiffres déjà présent sur la grille de sudoku au début du puzzle. Plus il y en a mois la grille est difficile.
 
     exemple de grille : 
@@ -54,4 +55,17 @@ pas de binôme
         - quelques améliorations graphiques pour le display et ajout d'un check pour la visualisation du solve (qui n'est pas encore implémenté)
 
 
+### Séance 3 : 
+    Avancement du programme : 
 
+        - création de la classe SudokuTest :
+            o 5 test avec :
+                * 1 grille easy
+                * 1 grille medium
+                * 1 grille hard
+                * 1 grille insolvable avec un doublon 
+                * 1 grille insolvable logiquement car c'est une impasse 
+            o tous les tests mesure si la bonne réponse est donné ainsi que le temps en s, le nombre d'états et la consomation de mémoire en ko
+        - modification du solver pour ajouter une verification si la grille est déjà résolue ou si elle a des doublons (insolvable) 
+        - préparation pour l'ajout d'un solver plus efficace affin de le comparer avec le solver en bactrack simple 
+        - modification du main pour pouvoir lancer le programe en ligne de commandes
