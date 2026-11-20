@@ -1,10 +1,11 @@
 import SudokuDisplay
 import SudokuBoard
 import SudokuSolver
+import SudokuTest
 
 
 if __name__ == "__main__":
-    
+    """
     board =  [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
     [6, 0, 0, 1, 9, 5, 0, 0, 0],
@@ -17,4 +18,7 @@ if __name__ == "__main__":
     [0, 0, 0, 0, 8, 0, 0, 7, 9],
 ]
     sudoku = SudokuDisplay.SudokuDisplay(SudokuBoard.SudokuBoard(board), SudokuSolver.SudokuSolver(board))
-    sudoku.display()
+    sudoku.display()"""
+    
+    tester = SudokuTest.SudokuTest()
+    tester.run_tests()
