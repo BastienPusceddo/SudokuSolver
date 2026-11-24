@@ -13,12 +13,6 @@ class SudokuBoard :
     def __getitem__(self, row):
         return self.board[row]
          
-    def generate_board(self, size, difficulty):
-        assert difficulty > 0, "Difficulty must be a positive number"
-        self.board = [[0 for _ in range(size)] for _ in range(size)]
-        #TODO
-        pass # implement later if i have the time
-    
     
     
     def is_column_valid(self, col):
