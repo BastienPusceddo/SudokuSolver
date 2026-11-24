@@ -1,3 +1,5 @@
+import time
+
 import SudokuBoard
 from tkinter import *
 
@@ -12,6 +14,7 @@ class SudokuDisplay:
 
         self.solver= solver
         self.visualize_var = BooleanVar(value=False)
+        self.optimised_var = BooleanVar(value=False)
         
     def display(self):
         for i in range(self.sudoku.size):
@@ -68,6 +71,23 @@ class SudokuDisplay:
         self.save_grid_button.grid(row=1, column=2, padx=10)
         self.save_grid_button.grid_remove()
         
+        self.visualize_check = Checkbutton(
+        controls_frame,
+        text="Visualiser la résolution",
+        variable=self.visualize_var,
+        )
+        self.visualize_check.grid(
+            row=1, column=0, columnspan=2, pady=(8, 0)
+        )
+        self.optimised_check = Checkbutton(
+                controls_frame,
+                text="utiliser l'algo optimisé",
+                variable=self.optimised_var,
+                )
+        self.optimised_check.grid(
+                    row=1, column=2, columnspan=2, pady=(8, 0)
+                )
+        
 
         self.message_label = Label(self.root, text="", font=("Arial", 12))
         self.message_label.grid(
@@ -80,13 +100,21 @@ class SudokuDisplay:
         self.root.mainloop()
 
     
-    def add_value_to_display(self, row, column, value): 
+    def add_value_to_display(self, row, column, value):
         entry = self.root.grid_slaves(row=row, column=column)[0]
-        assert entry.cget("state") != "disabled" , "you cannot edit the starting grid"
+        assert (
+            entry.cget("state") != "disabled"
+        ), "you cannot edit the starting grid"
+
+        entry.delete(0, END)
         if value != 0:
             entry.insert(0, str(value))
+            entry.config(fg="blue")  
+
         
-        self.root.update_idletasks()
+        self.root.update()
+    
+        time.sleep(0.01)
         
     def enter_all_values(self):
         for i in range(self.sudoku.size):
@@ -112,15 +140,18 @@ class SudokuDisplay:
             
     def solve_board(self):
         self.enter_all_values()
-        
-        if self.solver.solve(self.sudoku,True):
+
+        callback = self.add_value_to_display if self.visualize_var.get() else None
+        use_optimised= not self.optimised_var.get()
+
+        if self.solver.solve(self.sudoku, old_solver=use_optimised, on_step=callback):
             for i in range(self.sudoku.size):
                 for j in range(self.sudoku.size):
                     entry = self.root.grid_slaves(row=i, column=j)[0]
-                    entry.config(state='normal')
+                    entry.config(state="normal")
                     entry.delete(0, END)
                     entry.insert(0, str(self.sudoku.board[i][j]))
-                    entry.config(state='disabled')
+                    entry.config(state="disabled")
             self.message_label.config(
                 text="The Sudoku puzzle has been solved.", fg="green"
             )

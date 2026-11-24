@@ -127,33 +127,51 @@ class SudokuTest :
                     "expected": False,
                 },
             ]
-    def run_tests(self):
-            print(f"{'Nom du Test':<45} | {'Resultat':<10} | {'Temps (s)':<10} | {'Memoire (Ko)':<12} | {'Nombre d\'états':<12}")
-            print("-" * 85)
-            solver = SudokuSolver.SudokuSolver()
-            
+    def run_tests(self, verbose=False):
+        header = f"{'Nom du Test':<42} | {'Solveur':<10} | {'Resultat':<8} | {'Temps (s)':<10} | {'Memoire (Ko)':<12} | {'Etats':<10}"
+        print(header)
+        print("-" * len(header))
 
-            for test in self.tests:
-                sudoku=SudokuBoard.SudokuBoard(test["grid"])
-                
-                
+        solver = SudokuSolver.SudokuSolver()
+        solvers_to_test = [("Old", True), ("Optimized", False)]
+
+        for test in self.tests:
+            for solver_name, use_old in solvers_to_test:
+                grid_copy = [row[:] for row in test["grid"]]
+                sudoku = SudokuBoard.SudokuBoard(grid_copy)
+
                 tracemalloc.start()
                 start_time = time.perf_counter()
-                
-                result = solver.solve(sudoku, True) 
+
+                result = solver.solve(sudoku, old_solver=use_old)
+
                 end_time = time.perf_counter()
-                current_mem, peak_mem = tracemalloc.get_traced_memory()
+                _, peak_mem = tracemalloc.get_traced_memory()
                 tracemalloc.stop()
-                
+
                 duration = end_time - start_time
                 peak_mem_kb = peak_mem / 1024
-                status = "PASS" if result == test["expected"] else "FAIL"
+                states = solver.extract_number_of_states()
+
+                is_correct = result == test["expected"]
+                if test["expected"] and test["solution"] is not None:
+                    is_correct = is_correct and (sudoku.board == test["solution"])
+
+                status = "PASS" if is_correct else "FAIL"
+
+                print(
+                    f"{test['name']:<42} | {solver_name:<10} | {status:<8} | {duration:<10.5f} | {peak_mem_kb:<12.2f} | {states:<10}"
+                )
+
+                if verbose:
+                    print("Solver ending board:")
+                    sudoku.print_board()
+                    print("Expected solution:")
+                    sudoku.print_import_board(test["solution"])
+
+            print("-" * len(header))
                 
-                print(f"{test['name']:<45} | {status:<10} | {duration:<10.5f} | {peak_mem_kb:<12.2f} | {solver.extract_number_of_states()}")
-                print("solver ending board : ")
-                sudoku.print_board()
-                print("test solution : ")
-                sudoku.print_import_board(test["solution"])
+                
     
     
     
