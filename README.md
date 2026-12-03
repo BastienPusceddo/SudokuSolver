@@ -91,8 +91,8 @@ Pour évaluer l'impact de l'heuristique MRV contre l'algorithme backtracking de 
 | **Test 3 : HARD** | `Optimized (MRV)` | PASS | **~150 – 400** | ~0.008 | ~7.0 |
 | **Test 4 : Déjà résolue** | `Old / Optimized` | PASS | **0** | < 0.0001 | ~2.0 |
 | **Test 5 : Doublon initial** | `Old / Optimized` | PASS | **0** | < 0.0001 | ~2.0 |
-| **Test 6 : Impasse logique** | `Old (Naïf)` | PASS | Élevé (sous-arbre complet) | Élevé | ~7.5 |
-| **Test 6 : Impasse logique** | `Optimized (MRV)` | PASS | **Fortement réduit** | Faible | ~6.5 |
+| **Test 6 : Impasse logique** | `Old (Naïf)` | PASS | 34 | 0.0008 | ~5.8 |
+| **Test 6 : Impasse logique** | `Optimized (MRV)` | PASS | 5 | >0.0001 | ~4.8 |
 
 *(Remarque : Les temps exacts dépendent de la fréquence du processeur ; exécutez `python main.py --test` pour obtenir les mesures exactes sur votre machine.)*
 
